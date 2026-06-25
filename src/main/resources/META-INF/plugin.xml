@@ -1,0 +1,64 @@
+<!-- Plugin Configuration File. Read more: https://plugins.jetbrains.com/docs/intellij/plugin-configuration-file.html -->
+<idea-plugin>
+    <!-- Unique identifier of the plugin. It should be FQN. It cannot be changed between the plugin versions. -->
+    <id>com.jsview-lib.ide-mcp</id>
+
+    <!-- Public plugin name should be written in Title Case.
+     Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
+    <name>Ide-mcp</name>
+
+    <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
+    <vendor email="dimonlemon364@gmail.com">jsview-lib</vendor>
+
+    <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager. -->
+    <description><![CDATA[
+        <p><b>Ide-mcp</b> lets AI agents control the IDE through its built-in
+        <a href="https://www.jetbrains.com/help/idea/mcp-server.html">Model Context Protocol (MCP) server</a>.
+        It adds the IDE-automation tools that the bundled MCP server does <i>not</i> ship &mdash; so an agent
+        can manage changelists, drive debugging and breakpoints, control run configurations, and read
+        tool-window output, instead of only editing files.</p>
+
+        <p><b>Tools added by this plugin</b> (they appear alongside the IDE's built-in MCP tools):</p>
+        <ul>
+            <li><b>Changelists</b> &mdash; list, create, switch, and delete VCS changelists.</li>
+            <li><b>Breakpoints</b> &mdash; set, remove, and list line breakpoints.</li>
+            <li><b>Run control</b> &mdash; select the active run configuration, start a debug session, and stop running processes.</li>
+            <li><b>Tool-window readers</b> &mdash; read the Problems view, the Build output, and the current debug session.</li>
+            <li><b>Project lifecycle</b> &mdash; wait until indexing/loading finishes.</li>
+        </ul>
+
+        <p>Deliberately <i>does not</i> duplicate tools the IDE already provides (such as listing run
+        configurations or plain run, file/text search, refactoring).</p>
+
+        <p><b>Setup made easy:</b> this plugin adds a <i>Settings &rarr; Tools &rarr; MCP Server Install Helper</i>
+        page with a one-click <b>Enable</b> button and ready-to-copy connect commands for the current project.
+        (You can also enable the bundled server manually via <i>Settings &rarr; Tools &rarr; MCP Server</i> and connect
+        any MCP client &mdash; Claude, Cursor, VS Code, &hellip;.)</p>
+        ]]></description>
+
+    <!-- Product and plugin compatibility requirements.
+         Read more: https://plugins.jetbrains.com/docs/intellij/plugin-compatibility.html -->
+    <depends>com.intellij.modules.platform</depends>
+    <!-- Integrated MCP server (bundled since 2025.2); provides the com.intellij.mcpServer extension point. -->
+    <depends>com.intellij.mcpServer</depends>
+
+    <!-- MCP toolsets contributed to the IDE's built-in MCP server. Each toolset class implements
+         com.intellij.mcpserver.McpToolset and exposes @McpTool-annotated suspend functions. -->
+    <extensions defaultExtensionNs="com.intellij.mcpServer">
+        <mcpToolset implementation="com.jsviewlib.idemcp.tools.vcs.ChangelistToolset"/>
+        <mcpToolset implementation="com.jsviewlib.idemcp.tools.run.RunToolset"/>
+        <mcpToolset implementation="com.jsviewlib.idemcp.tools.debug.BreakpointToolset"/>
+        <mcpToolset implementation="com.jsviewlib.idemcp.tools.toolwindow.ToolWindowToolset"/>
+        <mcpToolset implementation="com.jsviewlib.idemcp.tools.project.ProjectToolset"/>
+    </extensions>
+
+    <!-- Settings → Tools → MCP Server Install Helper: one-click enable + per-project connect commands. -->
+    <extensions defaultExtensionNs="com.intellij">
+        <projectConfigurable
+            parentId="tools"
+            id="com.jsviewlib.idemcp.installHelper"
+            displayName="MCP Server Install Helper"
+            instance="com.jsviewlib.idemcp.settings.McpInstallHelperConfigurable"/>
+    </extensions>
+
+</idea-plugin>
