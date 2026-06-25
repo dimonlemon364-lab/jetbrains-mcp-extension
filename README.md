@@ -21,6 +21,7 @@ refactoring, formatting, terminal, per-file problems, triggering a build). It is
 | Capability | Built-in MCP | This plugin |
 |---|---|---|
 | List / create / switch / delete **changelists** | ✗ (only `get_repositories`) | ✅ |
+| Move **specific changed hunks** of a file between changelists | ✗ | ✅ |
 | Set / remove / list **breakpoints** | ✗ (no debugger tools) | ✅ |
 | **Debug** a configuration | ✗ (run only) | ✅ |
 | **Stop** running processes | ✗ | ✅ |
@@ -35,21 +36,49 @@ refactoring) are intentionally **not** duplicated.
 
 ## Tools
 
+**Changelists & file changes**
+
 | Tool | Description |
 |---|---|
 | `list_changelists` | List all changelists and which is active. |
 | `create_changelist` | Create a changelist (name + optional comment). |
 | `switch_changelist` | Make a changelist the active/default one. |
 | `delete_changelist` | Delete a changelist (not the default). |
+| `list_file_changes` | List a file's changed hunks (1-based line range, type, current changelist). |
+| `move_changes_to_changelist` | Move the hunks overlapping given line ranges into a changelist. |
+
+A typical partial-changelist flow: call `list_file_changes` to see a file's hunks, then
+`move_changes_to_changelist` with the line ranges you want (set `createIfMissing` to make the target
+on the fly).
+
+**Run & debug control**
+
+| Tool | Description |
+|---|---|
 | `select_run_configuration` | Select the active configuration in the toolbar dropdown. |
 | `debug_configuration` | Start a debug session for a named or the selected configuration. |
 | `stop_running` | Stop all running/debugging processes. |
+
+**Breakpoints**
+
+| Tool | Description |
+|---|---|
 | `set_breakpoint` | Set a line breakpoint (`filePath`, 1-based `line`). |
 | `remove_breakpoint` | Remove a line breakpoint. |
 | `list_breakpoints` | List all line breakpoints. |
+
+**Tool-window readers**
+
+| Tool | Description |
+|---|---|
 | `read_problems` | Read the Problems tool window. |
 | `read_build_output` | Read the most recent Build tool window output. |
 | `read_debug_output` | Read the current debug session: state, location, console. |
+
+**Project lifecycle**
+
+| Tool | Description |
+|---|---|
 | `wait_until_project_loaded` | Block until indexing completes (or `timeoutMs`). |
 
 ## Requirements

@@ -4,3 +4,5 @@
 build
 /CLAUDE.md
 /plan.md
+# Contains the Marketplace PUBLISH_TOKEN — must never be committed.
+/.run/Run Deploy.run.xml

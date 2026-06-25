@@ -2,7 +2,17 @@
 
 # Ide-mcp Changelog
 
-## [Unreleased]
+## Unreleased
+
+## 1.0.1 - 2026-06-25
+
+### Added
+
+- Move specific changed hunks of a file between changelists:
+  - `list_file_changes` — list a file's changed hunks (1-based line range, type, current changelist).
+  - `move_changes_to_changelist` — move the hunks overlapping given line ranges into a changelist.
+
+## 1.0.0 - 2026-06-25
 
 ### Added
 

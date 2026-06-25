@@ -23,6 +23,10 @@ dependencies {
         // Integrated MCP server (bundled since 2025.2). We contribute tools to its
         // `com.intellij.mcpServer` extension point.
         bundledPlugin("com.intellij.mcpServer")
+
+        // Partial-changelist / line-status-tracker API (PartialLocalLineStatusTracker,
+        // LineStatusTrackerManager) used by the file-change tools lives in this platform module.
+        bundledModule("intellij.platform.vcs.impl")
     }
 }
 
@@ -47,5 +51,11 @@ intellijPlatform {
                 )
             }
         }
+    }
+
+    // `publishPlugin` uploads to the JetBrains Marketplace. The token is read from the PUBLISH_TOKEN
+    // environment variable (set by the "Run Deploy" run configuration) — never hard-code it here.
+    publishing {
+        token = providers.environmentVariable("PUBLISH_TOKEN")
     }
 }

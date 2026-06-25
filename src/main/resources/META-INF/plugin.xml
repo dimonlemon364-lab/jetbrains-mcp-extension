@@ -20,7 +20,8 @@
 
         <p><b>Tools added by this plugin</b> (they appear alongside the IDE's built-in MCP tools):</p>
         <ul>
-            <li><b>Changelists</b> &mdash; list, create, switch, and delete VCS changelists.</li>
+            <li><b>Changelists</b> &mdash; list, create, switch, and delete VCS changelists, and move
+            specific changed hunks of a file between changelists.</li>
             <li><b>Breakpoints</b> &mdash; set, remove, and list line breakpoints.</li>
             <li><b>Run control</b> &mdash; select the active run configuration, start a debug session, and stop running processes.</li>
             <li><b>Tool-window readers</b> &mdash; read the Problems view, the Build output, and the current debug session.</li>
