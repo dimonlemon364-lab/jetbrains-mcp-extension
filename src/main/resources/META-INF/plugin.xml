@@ -42,6 +42,10 @@
     <depends>com.intellij.modules.platform</depends>
     <!-- Integrated MCP server (bundled since 2025.2); provides the com.intellij.mcpServer extension point. -->
     <depends>com.intellij.mcpServer</depends>
+    <!-- VCS support (changelists, line-status trackers) is a separate bundled plugin since 2026.x. -->
+    <depends>com.intellij.platform.vcs</depends>
+    <!-- XDebugger API (breakpoints, debug sessions). -->
+    <depends>com.intellij.modules.xdebugger</depends>
 
     <!-- MCP toolsets contributed to the IDE's built-in MCP server. Each toolset class implements
          com.intellij.mcpserver.McpToolset and exposes @McpTool-annotated suspend functions. -->
