@@ -34,56 +34,60 @@ refactoring, formatting, terminal, per-file problems, triggering a build). It is
 Tools the built-in server already covers (listing run configs, plain run, file/text/search,
 refactoring) are intentionally **not** duplicated.
 
+All tools of this plugin carry the prefix `idemcp_`. Newer IDE versions (2026.x) ship built-in tools
+with the same plain names (e.g. changelist or breakpoint tools); the prefix keeps both sets available
+side by side, so the agent can always call the more capable `idemcp_*` variant.
+
 ## Tools
 
 **Changelists & file changes**
 
 | Tool | Description |
 |---|---|
-| `list_changelists` | List all changelists and which is active. |
-| `create_changelist` | Create a changelist (name + optional comment). |
-| `switch_changelist` | Make a changelist the active/default one. |
-| `delete_changelist` | Delete a changelist (not the default). |
-| `list_file_changes` | List a file's changed hunks (1-based line range, type, current changelist). |
-| `move_changes_to_changelist` | Move the hunks overlapping given line ranges into a changelist. |
+| `idemcp_list_changelists` | List all changelists and which is active. |
+| `idemcp_create_changelist` | Create a changelist (name + optional comment). |
+| `idemcp_switch_changelist` | Make a changelist the active/default one. |
+| `idemcp_delete_changelist` | Delete a changelist (not the default). |
+| `idemcp_list_file_changes` | List a file's changed hunks (1-based line range, type, current changelist). |
+| `idemcp_move_changes_to_changelist` | Move the hunks overlapping given line ranges into a changelist. |
 
-A typical partial-changelist flow: call `list_file_changes` to see a file's hunks, then
-`move_changes_to_changelist` with the line ranges you want (set `createIfMissing` to make the target
+A typical partial-changelist flow: call `idemcp_list_file_changes` to see a file's hunks, then
+`idemcp_move_changes_to_changelist` with the line ranges you want (set `createIfMissing` to make the target
 on the fly).
 
 **Run & debug control**
 
 | Tool | Description |
 |---|---|
-| `select_run_configuration` | Select the active configuration in the toolbar dropdown. |
-| `debug_configuration` | Start a debug session for a named or the selected configuration. |
-| `stop_running` | Stop all running/debugging processes. |
+| `idemcp_select_run_configuration` | Select the active configuration in the toolbar dropdown. |
+| `idemcp_debug_configuration` | Start a debug session for a named or the selected configuration. |
+| `idemcp_stop_running` | Stop all running/debugging processes. |
 
 **Breakpoints**
 
 | Tool | Description |
 |---|---|
-| `set_breakpoint` | Set a line breakpoint (`filePath`, 1-based `line`). |
-| `remove_breakpoint` | Remove a line breakpoint. |
-| `list_breakpoints` | List all line breakpoints. |
+| `idemcp_set_breakpoint` | Set a line breakpoint (`filePath`, 1-based `line`). |
+| `idemcp_remove_breakpoint` | Remove a line breakpoint. |
+| `idemcp_list_breakpoints` | List all line breakpoints. |
 
 **Tool-window readers**
 
 | Tool | Description |
 |---|---|
-| `read_problems` | Read the Problems tool window. |
-| `read_build_output` | Read the most recent Build tool window output. |
-| `read_debug_output` | Read the current debug session: state, location, console. |
+| `idemcp_read_problems` | Read the Problems tool window. |
+| `idemcp_read_build_output` | Read the most recent Build tool window output. |
+| `idemcp_read_debug_output` | Read the current debug session: state, location, console. |
 
 **Project lifecycle**
 
 | Tool | Description |
 |---|---|
-| `wait_until_project_loaded` | Block until indexing completes (or `timeoutMs`). |
+| `idemcp_wait_until_project_loaded` | Block until indexing completes (or `timeoutMs`). |
 
 ## Requirements
 
-- An IntelliJ-based IDE **2025.3+** (built against IntelliJ IDEA 2025.3.5) with the bundled
+- An IntelliJ-based IDE **2026.3+** (built against IntelliJ IDEA 2026.3.1) with the bundled
   **MCP Server** plugin (included since 2025.2).
 
 ## Install

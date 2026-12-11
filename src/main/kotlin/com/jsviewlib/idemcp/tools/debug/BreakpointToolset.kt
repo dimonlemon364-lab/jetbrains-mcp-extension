@@ -27,7 +27,7 @@ data class BreakpointList(val breakpoints: List<BreakpointInfo>)
 /** MCP tools for managing line breakpoints. */
 class BreakpointToolset : McpToolset {
 
-    @McpTool
+    @McpTool(name = "idemcp_set_breakpoint")
     @McpDescription("Set a line breakpoint. filePath is absolute or project-relative; line is 1-based (as in the editor gutter).")
     suspend fun set_breakpoint(
         @McpDescription("Absolute or project-relative path to the file") filePath: String,
@@ -55,7 +55,7 @@ class BreakpointToolset : McpToolset {
         }
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_remove_breakpoint")
     @McpDescription("Remove the line breakpoint at the given file and 1-based line, if one exists.")
     suspend fun remove_breakpoint(
         @McpDescription("Absolute or project-relative path to the file") filePath: String,
@@ -72,7 +72,7 @@ class BreakpointToolset : McpToolset {
         }
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_list_breakpoints")
     @McpDescription("List all line breakpoints with their file, 1-based line, and enabled state.")
     suspend fun list_breakpoints(): BreakpointList {
         val project = coroutineContext.project
