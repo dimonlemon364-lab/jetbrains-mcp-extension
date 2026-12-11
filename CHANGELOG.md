@@ -4,6 +4,13 @@
 
 ## Unreleased
 
+### Changed
+
+- All tools are now named with the prefix `idemcp_` (e.g. `idemcp_list_changelists`,
+  `idemcp_move_changes_to_changelist`) so they no longer clash with the same-named tools that the
+  built-in MCP server ships in IntelliJ 2026.x.
+- Built against IntelliJ IDEA 2026.3.1; requires 2026.3 or newer.
+
 ## 1.0.1 - 2026-06-25
 
 ### Added

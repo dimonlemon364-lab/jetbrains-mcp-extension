@@ -13,7 +13,7 @@ import kotlin.coroutines.coroutineContext
 /** MCP tools that read the contents of the Problems, Build, and Debug tool windows. */
 class ToolWindowToolset : McpToolset {
 
-    @McpTool
+    @McpTool(name = "idemcp_read_problems")
     @McpDescription("Read the contents of the Problems tool window (errors, warnings, detected problems).")
     suspend fun read_problems(): String {
         val project = coroutineContext.project
@@ -21,7 +21,7 @@ class ToolWindowToolset : McpToolset {
             ?: "Problems tool window is empty or not available."
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_read_build_output")
     @McpDescription("Read the output of the most recent build from the Build tool window.")
     suspend fun read_build_output(): String {
         val project = coroutineContext.project
@@ -29,7 +29,7 @@ class ToolWindowToolset : McpToolset {
             ?: "Build tool window is empty or not available."
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_read_debug_output")
     @McpDescription("Read the current debug session: state, suspended location, and console output. Reports if no session is active.")
     suspend fun read_debug_output(): String {
         val project = coroutineContext.project

@@ -40,7 +40,7 @@ data class MoveChangesResult(val targetChangelist: String, val movedHunks: Int, 
 /** MCP tools for working with VCS changelists. */
 class ChangelistToolset : McpToolset {
 
-    @McpTool
+    @McpTool(name = "idemcp_list_changelists")
     @McpDescription("List all VCS changelists, including which one is the active (default) changelist.")
     suspend fun list_changelists(): ChangelistList {
         val project = coroutineContext.project
@@ -53,7 +53,7 @@ class ChangelistToolset : McpToolset {
         return ChangelistList(lists)
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_create_changelist")
     @McpDescription("Create a new VCS changelist with the given name and optional comment.")
     suspend fun create_changelist(
         @McpDescription("Name of the new changelist") name: String,
@@ -69,7 +69,7 @@ class ChangelistToolset : McpToolset {
         }
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_switch_changelist")
     @McpDescription("Make the named changelist the active (default) changelist that new changes go to.")
     suspend fun switch_changelist(
         @McpDescription("Name of the changelist to activate") name: String,
@@ -83,7 +83,7 @@ class ChangelistToolset : McpToolset {
         }
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_delete_changelist")
     @McpDescription("Delete the named changelist. The default changelist cannot be deleted.")
     suspend fun delete_changelist(
         @McpDescription("Name of the changelist to delete") name: String,
@@ -98,7 +98,7 @@ class ChangelistToolset : McpToolset {
         }
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_list_file_changes")
     @McpDescription(
         "List the changed regions (hunks) in a file: each hunk's 1-based line range, change type " +
             "(inserted/modified/deleted), and the changelist it currently belongs to.",
@@ -127,10 +127,10 @@ class ChangelistToolset : McpToolset {
         }
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_move_changes_to_changelist")
     @McpDescription(
         "Move the changed hunks overlapping the given 1-based line ranges into the named changelist. " +
-            "Use list_file_changes first to discover hunk line ranges.",
+            "Use idemcp_list_file_changes first to discover hunk line ranges.",
     )
     suspend fun move_changes_to_changelist(
         @McpDescription("Absolute or project-relative file path") filePath: String,

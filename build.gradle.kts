@@ -17,7 +17,7 @@ dependencies {
 
     // IntelliJ Platform Gradle Plugin Dependencies Extension - read more: https://plugins.jetbrains.com/docs/intellij/tools-intellij-platform-gradle-plugin-dependencies-extension.html
     intellijPlatform {
-        intellijIdea("2025.3.5")
+        intellijIdea("2026.3.1")
         testFramework(TestFrameworkType.Platform)
 
         // Integrated MCP server (bundled since 2025.2). We contribute tools to its
@@ -37,8 +37,8 @@ intellijPlatform {
 
     pluginConfiguration {
         ideaVersion {
-            // Targets 2025.3; the plugin uses APIs from that branch.
-            sinceBuild = "253"
+            // Targets 2026.3; the plugin uses APIs from that branch.
+            sinceBuild = "263"
         }
         // Pull <change-notes> from CHANGELOG.md (current version, or the Unreleased section).
         changeNotes = provider {

@@ -22,7 +22,7 @@ import kotlin.coroutines.coroutineContext
  */
 class RunToolset : McpToolset {
 
-    @McpTool
+    @McpTool(name = "idemcp_select_run_configuration")
     @McpDescription("Select the named run/debug configuration as the active one in the toolbar dropdown.")
     suspend fun select_run_configuration(
         @McpDescription("Name of the run configuration to select") name: String,
@@ -35,7 +35,7 @@ class RunToolset : McpToolset {
         }
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_debug_configuration")
     @McpDescription("Debug a run configuration. Pass configName to debug a specific one, or omit to debug the selected one.")
     suspend fun debug_configuration(
         @McpDescription("Name of the run configuration; omit to use the selected one") configName: String? = null,
@@ -46,7 +46,7 @@ class RunToolset : McpToolset {
         return "started debugging run configuration '${settings.name}'"
     }
 
-    @McpTool
+    @McpTool(name = "idemcp_stop_running")
     @McpDescription("Stop all currently running or debugging processes started from run configurations.")
     suspend fun stop_running(): String {
         val project = coroutineContext.project
