@@ -24,9 +24,18 @@ dependencies {
         // `com.intellij.mcpServer` extension point.
         bundledPlugin("com.intellij.mcpServer")
 
-        // Partial-changelist / line-status-tracker API (PartialLocalLineStatusTracker,
-        // LineStatusTrackerManager) used by the file-change tools lives in this platform module.
+        // Since 2026.x the VCS support is its own bundled plugin. Changelist and partial
+        // line-status-tracker APIs (ChangeListManager, LineStatusTrackerManager,
+        // PartialLocalLineStatusTracker) live in its modules and in the shared platform modules.
+        bundledPlugin("com.intellij.platform.vcs")
         bundledModule("intellij.platform.vcs.impl")
+        bundledModule("intellij.platform.vcs.shared")
+        bundledModule("intellij.platform.vcs.impl.shared")
+        bundledModule("intellij.platform.vcs.core")
+
+        // XDebugger API (breakpoints, debug sessions, DefaultDebugExecutor) is a separate
+        // platform module since 2026.x.
+        bundledModule("intellij.platform.debugger")
     }
 }
 
